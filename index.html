@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DAMFit · Iniciar sesión</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <h1>DAMFIT</h1>
+      <p class="subtitle">Inicia sesión para acceder a tu cuenta</p>
+
+      <!-- Caja de error: oculta hasta que JS le añada la clase 'visible' -->
+      <div id="loginError" class="error-box"></div>
+
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label for="password">Contraseña</label>
+          <input type="password" id="password" autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn btn-full">Entrar</button>
+      </form>
+
+      <p class="auth-link">¿No tienes cuenta? <a href="register.html">Regístrate</a></p>
+    </div>
+  </div>
+
+  <!-- Solo auth.js. NUNCA cargar dashboard.js aquí. -->
+  <script src="js/auth.js"></script>
+</body>
+</html>

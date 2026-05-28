@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DAMFit · Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">DAMFIT</div>
+      <a class="nav-item active" href="#" data-section="dashboard">Dashboard</a>
+      <a class="nav-item" href="#" data-section="clases">Clases</a>
+      <a class="nav-item" href="#" data-section="horarios">Horarios</a>
+      <a class="nav-item" href="#" data-section="membresias">Membresías</a>
+      <a class="nav-item" href="#" data-section="perfil">Mi perfil</a>
+      <a class="nav-item" href="#" data-section="maquinas">Máquinas</a>
+      <a class="nav-item" href="#" data-section="musculos">Músculos</a>
+      <!-- Este enlace no tiene data-section: navega a otra página -->
+      <a class="nav-item" href="ia.html">Asistente IA</a>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <h2>Bienvenido a DAMFit</h2>
+        <button id="logoutBtn" class="logout-btn">Cerrar sesión</button>
+      </div>
+
+      <!-- SECCIÓN: DASHBOARD -->
+      <section id="section-dashboard" class="section active">
+        <div class="stats-grid">
+          <div class="stat-card"><div class="label">Clases</div><div class="value" id="stat-classes">—</div></div>
+          <div class="stat-card"><div class="label">Músculos</div><div class="value" id="stat-muscles">—</div></div>
+          <div class="stat-card"><div class="label">Usuarios</div><div class="value" id="stat-users">—</div></div>
+          <div class="stat-card"><div class="label">Membresías</div><div class="value" id="stat-memberships">—</div></div>
+        </div>
+        <div class="section-header"><h3>Próximas clases</h3></div>
+        <div id="dashClasesResumen" class="classes-grid"></div>
+      </section>
+
+      <!-- SECCIÓN: CLASES -->
+      <section id="section-clases" class="section">
+        <div class="section-header">
+          <h3>Clases disponibles</h3>
+          <button id="newClassBtn" class="btn">+ Nueva clase</button>
+        </div>
+        <div id="classesGrid" class="classes-grid"></div>
+      </section>
+
+      <!-- SECCIÓN: HORARIOS -->
+      <section id="section-horarios" class="section">
+        <div class="section-header"><h3>Horario semanal</h3></div>
+        <div id="calendar" class="calendar"></div>
+      </section>
+
+      <!-- SECCIÓN: MEMBRESÍAS -->
+      <section id="section-membresias" class="section">
+        <div class="section-header"><h3>Membresías</h3></div>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>ID</th><th>Nombre</th><th>Precio</th></tr></thead>
+            <tbody id="membershipsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECCIÓN: PERFIL -->
+      <section id="section-perfil" class="section">
+        <div class="section-header"><h3>Mi perfil</h3></div>
+        <div class="profile-card">
+          <div class="profile-row"><div class="key">Nombre</div><div class="value">Usuario DAMFit</div></div>
+          <div class="profile-row"><div class="key">Email</div><div class="value" id="profileEmail">—</div></div>
+          <div class="profile-row"><div class="key">Membresía</div><div class="value">Premium</div></div>
+          <div class="profile-row"><div class="key">Alta</div><div class="value">01/03/2026</div></div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN: MÁQUINAS -->
+      <section id="section-maquinas" class="section">
+        <div class="section-header"><h3>Máquinas</h3></div>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>ID</th><th>Nombre</th></tr></thead>
+            <tbody id="machinesBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECCIÓN: MÚSCULOS -->
+      <section id="section-musculos" class="section">
+        <div class="section-header"><h3>Músculos</h3></div>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>ID</th><th>Nombre</th></tr></thead>
+            <tbody id="musclesBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: detalle de una clase -->
+  <div id="classModalBackdrop" class="modal-backdrop">
+    <div id="classModal" class="modal">
+      <h3 data-field="name">—</h3>
+      <p class="modal-meta">Información de la clase</p>
+      <div class="profile-row"><div class="key">Día</div><div class="value" data-field="dia">—</div></div>
+      <div class="profile-row"><div class="key">Hora</div><div class="value" data-field="hora">—</div></div>
+      <div class="profile-row"><div class="key">Sala</div><div class="value" data-field="sala">—</div></div>
+      <div class="profile-row"><div class="key">Ubicación</div><div class="value" data-field="ubicacion">—</div></div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" data-close>Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: nueva clase -->
+  <div id="newClassBackdrop" class="modal-backdrop">
+    <div class="modal">
+      <h3>Nueva clase</h3>
+      <p class="modal-meta">El día y la hora se asignan visualmente en el horario.</p>
+      <div id="newClassError" class="error-box"></div>
+      <form id="newClassForm">
+        <div class="form-group">
+          <label for="newClassName">Nombre</label>
+          <input type="text" id="newClassName" required />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" data-close>Cancelar</button>
+          <button type="submit" class="btn">Crear</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- IMPORTANTE: solo dashboard.js. NUNCA cargar auth.js aquí. -->
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

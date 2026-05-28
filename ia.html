@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DAMFit · Asistente IA</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">DAMFIT</div>
+      <!-- Los enlaces vuelven al dashboard con #seccion; dashboard.js lee el hash. -->
+      <a class="nav-item" href="dashboard.html">Dashboard</a>
+      <a class="nav-item" href="dashboard.html#clases">Clases</a>
+      <a class="nav-item" href="dashboard.html#horarios">Horarios</a>
+      <a class="nav-item" href="dashboard.html#membresias">Membresías</a>
+      <a class="nav-item" href="dashboard.html#perfil">Mi perfil</a>
+      <a class="nav-item" href="dashboard.html#maquinas">Máquinas</a>
+      <a class="nav-item" href="dashboard.html#musculos">Músculos</a>
+      <a class="nav-item active" href="ia.html">Asistente IA</a>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <h2>Asistente IA</h2>
+        <button id="logoutBtn" class="logout-btn">Cerrar sesión</button>
+      </div>
+
+      <div class="chat-container">
+        <!-- Pantalla de bienvenida (visible hasta que se envíe el primer mensaje) -->
+        <div id="chatWelcome" class="chat-welcome">
+          <h1>¿QUÉ ENTRENAMOS HOY?</h1>
+          <p>Pulsa una sugerencia o describe tu objetivo abajo</p>
+          <div class="suggestions">
+            <button class="suggestion-card"
+              data-prompt="Rutina full body 3 días para principiante"
+              data-goal="forma" data-level="principiante" data-days="3" data-equipment="gimnasio">
+              <div class="title">Empezar de cero</div>
+              <div class="desc">Full body 3 días para principiantes</div>
+            </button>
+            <button class="suggestion-card"
+              data-prompt="Plan de hipertrofia 4 días tipo weider"
+              data-goal="hipertrofia" data-level="intermedio" data-days="4" data-equipment="gimnasio">
+              <div class="title">Ganar masa muscular</div>
+              <div class="desc">Hipertrofia 4 días tipo weider</div>
+            </button>
+            <button class="suggestion-card"
+              data-prompt="Rutina de fuerza 5x5 nivel avanzado"
+              data-goal="fuerza" data-level="avanzado" data-days="4" data-equipment="gimnasio">
+              <div class="title">Ganar fuerza</div>
+              <div class="desc">Esquema 5x5 con ejercicios compuestos</div>
+            </button>
+            <button class="suggestion-card"
+              data-prompt="Rutina en casa sin equipamiento 3 días"
+              data-goal="forma" data-level="principiante" data-days="3" data-equipment="ninguno">
+              <div class="title">Entrenar en casa</div>
+              <div class="desc">Sin material, 3 días por semana</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Chat (oculto hasta el primer mensaje) -->
+        <div id="chatMessages" class="chat-messages hidden"></div>
+
+        <!-- Input -->
+        <div class="chat-input-wrap">
+          <form id="chatForm" class="chat-input-form">
+            <input id="chatInput" type="text" placeholder="Describe tu objetivo (ej: rutina push pull legs)" autocomplete="off" />
+            <button type="submit" class="btn">Enviar</button>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Solo ia.js -->
+  <script src="js/ia.js"></script>
+</body>
+</html>

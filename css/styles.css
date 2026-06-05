@@ -1,4 +1,4 @@
-/* === VARIABLES DE DISEÑO === */
+/* Variables de diseño */
 :root {
   --bg: #0a0a0a;
   --panel: #111111;
@@ -29,7 +29,7 @@ h1, h2, h3, h4 {
 
 a { color: var(--accent); text-decoration: none; }
 
-/* === PÁGINAS DE LOGIN Y REGISTRO === */
+/* Paginas de login y registro */
 .auth-wrapper {
   display: flex;
   align-items: center;
@@ -56,7 +56,7 @@ a { color: var(--accent); text-decoration: none; }
   font-size: 14px;
 }
 
-/* === FORMULARIOS === */
+/* Formularios */
 .form-group { margin-bottom: 18px; }
 .form-group label {
   display: block;
@@ -96,7 +96,7 @@ a { color: var(--accent); text-decoration: none; }
 }
 .checkbox-group input { accent-color: var(--accent); }
 
-/* === BOTONES === */
+/* Botones */
 .btn {
   background: var(--accent);
   color: white;
@@ -118,7 +118,7 @@ a { color: var(--accent); text-decoration: none; }
 }
 .btn-secondary:hover { border-color: var(--accent); background: var(--panel); }
 
-/* === CAJA DE ERROR (sustituye al alert) === */
+/* Caja de error */
 .error-box {
   background: rgba(239, 68, 68, 0.1);
   border: 1px solid var(--error);
@@ -139,7 +139,7 @@ a { color: var(--accent); text-decoration: none; }
   font-size: 13px;
 }
 
-/* === LAYOUT GENERAL CON SIDEBAR === */
+/* Layout con menu lateral */
 .app-layout {
   display: flex;
   min-height: 100vh;
@@ -185,6 +185,9 @@ a { color: var(--accent); text-decoration: none; }
   margin-left: var(--sidebar-w);
   flex: 1;
   padding: 32px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 .topbar {
   display: flex;
@@ -205,7 +208,7 @@ a { color: var(--accent); text-decoration: none; }
 }
 .logout-btn:hover { color: var(--error); border-color: var(--error); }
 
-/* === SECCIONES === */
+/* Secciones (solo se ve la activa) */
 .section { display: none; }
 .section.active { display: block; }
 .section-header {
@@ -216,7 +219,7 @@ a { color: var(--accent); text-decoration: none; }
 }
 .section-header h3 { font-size: 26px; }
 
-/* === ESTADÍSTICAS === */
+/* Tarjetas de estadisticas */
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -243,7 +246,7 @@ a { color: var(--accent); text-decoration: none; }
   line-height: 1;
 }
 
-/* === TARJETAS DE CLASES === */
+/* Tarjetas de clases */
 .classes-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -264,7 +267,7 @@ a { color: var(--accent); text-decoration: none; }
 .class-card h3 { font-size: 24px; color: var(--accent); margin-bottom: 10px; }
 .class-card .meta { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
 
-/* === TABLAS === */
+/* Tablas */
 .table-wrapper {
   background: var(--panel);
   border: 1px solid var(--border);
@@ -286,8 +289,14 @@ th {
   letter-spacing: 0.5px;
 }
 tr:last-child td { border-bottom: none; }
+.table-empty {
+  padding: 30px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
 
-/* === MODALES === */
+/* Modales */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -321,7 +330,7 @@ tr:last-child td { border-bottom: none; }
   justify-content: flex-end;
 }
 
-/* === CALENDARIO SEMANAL === */
+/* Calendario semanal */
 .calendar {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
@@ -351,7 +360,7 @@ tr:last-child td { border-bottom: none; }
 .day-event .name { color: var(--text); font-weight: 500; }
 .day-event .time { color: var(--muted); font-size: 11px; margin-top: 2px; }
 
-/* === PERFIL === */
+/* Perfil */
 .profile-card {
   background: var(--panel);
   border: 1px solid var(--border);
@@ -361,7 +370,8 @@ tr:last-child td { border-bottom: none; }
 }
 .profile-row {
   display: flex;
-  padding: 12px 0;
+  align-items: center;
+  padding: 14px 0;
   border-bottom: 1px solid var(--border);
   font-size: 14px;
 }
@@ -375,13 +385,44 @@ tr:last-child td { border-bottom: none; }
 }
 .profile-row .value { color: var(--text); flex: 1; }
 
-/* === CHAT IA === */
+/* Insignias */
+.badge {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 500;
+  background: rgba(124, 58, 237, 0.12);
+  color: var(--accent);
+  border: 1px solid rgba(124, 58, 237, 0.4);
+}
+.badge-creator {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: white;
+  border: none;
+  box-shadow: 0 0 14px rgba(124, 58, 237, 0.45);
+  position: relative;
+  padding-left: 26px;
+}
+.badge-creator::before {
+  content: '👑';
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 12px;
+}
+
+/* Chat IA */
 .chat-container {
   display: flex;
   flex-direction: column;
   height: calc(100vh - 130px);
   max-width: 820px;
   margin: 0 auto;
+  width: 100%;
 }
 .chat-welcome {
   flex: 1;
@@ -469,7 +510,39 @@ tr:last-child td { border-bottom: none; }
 }
 .chat-input-form input:focus { border-color: var(--accent); }
 
-/* === RESPONSIVO BÁSICO === */
+/* Pie de pagina */
+.site-footer {
+  margin-top: auto;
+  padding: 28px 0 8px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.footer-left { display: flex; flex-direction: column; gap: 10px; }
+.footer-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  color: var(--accent);
+}
+.footer-sponsors { color: var(--muted); font-size: 13px; }
+.footer-right {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: right;
+}
+.footer-info { font-size: 13px; color: var(--text); }
+.footer-label {
+  color: var(--muted);
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  margin-right: 8px;
+}
+
+/* Pantallas pequeñas */
 @media (max-width: 900px) {
   .calendar { grid-template-columns: repeat(2, 1fr); }
 }
@@ -478,4 +551,6 @@ tr:last-child td { border-bottom: none; }
   .main { margin-left: 180px; padding: 18px; }
   .calendar { grid-template-columns: 1fr; }
   .suggestions { grid-template-columns: 1fr; }
+  .site-footer { flex-direction: column; }
+  .footer-right { text-align: left; }
 }

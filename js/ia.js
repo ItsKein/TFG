@@ -1,21 +1,29 @@
-// ia.js
-// Lógica del asistente IA: chat con burbujas + llamada a POST /ai/rutina.
-// SOLO se carga en ia.html.
-
 const API_URL = 'http://localhost:8000';
 
+// Al cargar, si no hay token volvemos al login
 document.addEventListener('DOMContentLoaded', () => {
-  // Control de acceso
-  if (!localStorage.getItem('token')) {
-    window.location.href = 'index.html';
-    return;
-  }
-
+  if (!localStorage.getItem('token')) { window.location.href = 'index.html'; return; }
   initLogout();
   initSuggestions();
   initChatForm();
 });
 
+// Peticion con token. Si caduca (401), vuelve al login
+async function apiFetch(path, options = {}) {
+  const token = localStorage.getItem('token');
+  const headers = { ...(options.headers || {}) };
+  if (token) headers['Authorization'] = 'Bearer ' + token;
+  const res = await fetch(API_URL + path, { ...options, headers });
+  if (res.status === 401) {
+    localStorage.removeItem('token');
+    localStorage.removeItem('userEmail');
+    window.location.href = 'index.html';
+    throw new Error('Unauthorized');
+  }
+  return res;
+}
+
+// Cerrar sesion
 function initLogout() {
   const btn = document.getElementById('logoutBtn');
   if (!btn) return;
@@ -26,24 +34,23 @@ function initLogout() {
   });
 }
 
-// Cada tarjeta de sugerencia tiene unos data-* con la configuración de rutina.
+// Tarjetas de sugerencia: cada una manda una peticion con sus datos
 function initSuggestions() {
   document.querySelectorAll('.suggestion-card').forEach(card => {
     card.addEventListener('click', () => {
       const prompt = card.dataset.prompt || 'Quiero una rutina';
-      const payload = {
+      sendMessage(prompt, {
         goal: card.dataset.goal || 'hipertrofia',
         level: card.dataset.level || 'intermedio',
         days_per_week: parseInt(card.dataset.days || '4', 10),
         equipment: card.dataset.equipment || 'gimnasio',
         notes: prompt
-      };
-      sendMessage(prompt, payload);
+      });
     });
   });
 }
 
-// Input del chat: cada mensaje del usuario se envía como "notes" con valores por defecto.
+// Formulario del chat
 function initChatForm() {
   const form = document.getElementById('chatForm');
   if (!form) return;
@@ -53,16 +60,11 @@ function initChatForm() {
     const text = input.value.trim();
     if (!text) return;
     input.value = '';
-    sendMessage(text, {
-      goal: 'hipertrofia',
-      level: 'intermedio',
-      days_per_week: 4,
-      equipment: 'gimnasio',
-      notes: text
-    });
+    sendMessage(text, { goal: 'hipertrofia', level: 'intermedio', days_per_week: 4, equipment: 'gimnasio', notes: text });
   });
 }
 
+// Oculta la bienvenida y muestra el chat
 function showChat() {
   const welcome = document.getElementById('chatWelcome');
   const messages = document.getElementById('chatMessages');
@@ -70,6 +72,7 @@ function showChat() {
   if (messages) messages.classList.remove('hidden');
 }
 
+// Añade una burbuja al chat
 function addBubble(text, who) {
   const messages = document.getElementById('chatMessages');
   if (!messages) return null;
@@ -81,45 +84,36 @@ function addBubble(text, who) {
   return b;
 }
 
+// Envia el mensaje a la API y muestra la respuesta
 async function sendMessage(displayText, payload) {
   showChat();
   addBubble(displayText, 'user');
   const loading = addBubble('Generando rutina...', 'ai');
   if (loading) loading.classList.add('loading');
-
   try {
-    const res = await fetch(API_URL + '/ai/rutina', {
+    const res = await apiFetch('/ai/rutina', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     });
-
     let respuesta;
     if (res.ok) {
       const data = await res.json();
-      // El endpoint devuelve un string; si viniera como objeto, lo desempaquetamos.
-      respuesta = typeof data === 'string'
-        ? data
-        : (data.rutina || data.result || JSON.stringify(data, null, 2));
+      respuesta = typeof data === 'string' ? data : (data.rutina || data.result || JSON.stringify(data, null, 2));
     } else {
-      // Fallback: si la API falla, mostramos una rutina simulada con el mismo formato.
-      respuesta = generarRutinaSimulada(payload);
+      // Si la API falla, mostramos una rutina de ejemplo
+      respuesta = `⚠️ La API devolvió error ${res.status}. Rutina de ejemplo:\n\n` + generarRutinaSimulada(payload);
     }
-
+    if (loading) { loading.classList.remove('loading'); loading.textContent = respuesta; }
+  } catch (err) {
     if (loading) {
       loading.classList.remove('loading');
-      loading.textContent = respuesta;
-    }
-  } catch {
-    if (loading) {
-      loading.classList.remove('loading');
-      loading.textContent = generarRutinaSimulada(payload);
+      loading.textContent = `⚠️ No se pudo contactar con la API (${err.message}). Rutina de ejemplo:\n\n` + generarRutinaSimulada(payload);
     }
   }
 }
 
-// Rutina de respaldo cuando la API no responde.
-// Mantiene el mismo formato que devolvería el backend real.
+// Rutina de respaldo si la API no responde
 function generarRutinaSimulada(p) {
   return `Rutina de ${p.goal} (${p.level}) — ${p.days_per_week} días/semana
 Equipamiento: ${p.equipment}
@@ -152,5 +146,5 @@ Día 4 — Hombro y core
 - Plancha: 3x60s
 - Crunch en polea: 3x15
 
-Notas del usuario: ${p.notes || '—'}`;
+Notas: ${p.notes || '—'}`;
 }

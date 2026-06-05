@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DAMFit · Asistente IA</title>
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css?v=4" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
 <body>
   <div class="app-layout">
+    <!-- Mismo menu, los enlaces vuelven al dashboard -->
     <aside class="sidebar">
       <div class="sidebar-brand">DAMFIT</div>
-      <!-- Los enlaces vuelven al dashboard con #seccion; dashboard.js lee el hash. -->
-      <a class="nav-item" href="dashboard.html">Dashboard</a>
+      <a class="nav-item" href="dashboard.html#panel">Panel</a>
       <a class="nav-item" href="dashboard.html#clases">Clases</a>
       <a class="nav-item" href="dashboard.html#horarios">Horarios</a>
       <a class="nav-item" href="dashboard.html#membresias">Membresías</a>
@@ -31,42 +31,30 @@
       </div>
 
       <div class="chat-container">
-        <!-- Pantalla de bienvenida (visible hasta que se envíe el primer mensaje) -->
+        <!-- Pantalla de bienvenida -->
         <div id="chatWelcome" class="chat-welcome">
           <h1>¿QUÉ ENTRENAMOS HOY?</h1>
           <p>Pulsa una sugerencia o describe tu objetivo abajo</p>
           <div class="suggestions">
-            <button class="suggestion-card"
-              data-prompt="Rutina full body 3 días para principiante"
-              data-goal="forma" data-level="principiante" data-days="3" data-equipment="gimnasio">
-              <div class="title">Empezar de cero</div>
-              <div class="desc">Full body 3 días para principiantes</div>
+            <button class="suggestion-card" data-prompt="Rutina full body 3 días para principiante" data-goal="forma" data-level="principiante" data-days="3" data-equipment="gimnasio">
+              <div class="title">Empezar de cero</div><div class="desc">Full body 3 días para principiantes</div>
             </button>
-            <button class="suggestion-card"
-              data-prompt="Plan de hipertrofia 4 días tipo weider"
-              data-goal="hipertrofia" data-level="intermedio" data-days="4" data-equipment="gimnasio">
-              <div class="title">Ganar masa muscular</div>
-              <div class="desc">Hipertrofia 4 días tipo weider</div>
+            <button class="suggestion-card" data-prompt="Plan de hipertrofia 4 días tipo weider" data-goal="hipertrofia" data-level="intermedio" data-days="4" data-equipment="gimnasio">
+              <div class="title">Ganar masa muscular</div><div class="desc">Hipertrofia 4 días tipo weider</div>
             </button>
-            <button class="suggestion-card"
-              data-prompt="Rutina de fuerza 5x5 nivel avanzado"
-              data-goal="fuerza" data-level="avanzado" data-days="4" data-equipment="gimnasio">
-              <div class="title">Ganar fuerza</div>
-              <div class="desc">Esquema 5x5 con ejercicios compuestos</div>
+            <button class="suggestion-card" data-prompt="Rutina de fuerza 5x5 nivel avanzado" data-goal="fuerza" data-level="avanzado" data-days="4" data-equipment="gimnasio">
+              <div class="title">Ganar fuerza</div><div class="desc">Esquema 5x5 con compuestos</div>
             </button>
-            <button class="suggestion-card"
-              data-prompt="Rutina en casa sin equipamiento 3 días"
-              data-goal="forma" data-level="principiante" data-days="3" data-equipment="ninguno">
-              <div class="title">Entrenar en casa</div>
-              <div class="desc">Sin material, 3 días por semana</div>
+            <button class="suggestion-card" data-prompt="Rutina en casa sin equipamiento 3 días" data-goal="forma" data-level="principiante" data-days="3" data-equipment="ninguno">
+              <div class="title">Entrenar en casa</div><div class="desc">Sin material, 3 días por semana</div>
             </button>
           </div>
         </div>
 
-        <!-- Chat (oculto hasta el primer mensaje) -->
+        <!-- Chat -->
         <div id="chatMessages" class="chat-messages hidden"></div>
 
-        <!-- Input -->
+        <!-- Entrada de texto -->
         <div class="chat-input-wrap">
           <form id="chatForm" class="chat-input-form">
             <input id="chatInput" type="text" placeholder="Describe tu objetivo (ej: rutina push pull legs)" autocomplete="off" />
@@ -74,10 +62,23 @@
           </form>
         </div>
       </div>
+
+      <!-- Pie de pagina -->
+      <footer class="site-footer">
+        <div class="footer-left">
+          <div class="footer-logo">DAMFIT</div>
+          <div class="footer-sponsors">Patrocinadores próximamente</div>
+        </div>
+        <div class="footer-right">
+          <div class="footer-info"><span class="footer-label">Dirección</span>Calle del Ejemplo, 123 · 28013 Madrid</div>
+          <div class="footer-info"><span class="footer-label">Horario</span>L-V 7:00-23:00 · Sáb 9:00-21:00 · Dom 9:00-14:00</div>
+          <div class="footer-info"><span class="footer-label">Teléfono</span>+34 600 123 456</div>
+          <div class="footer-info"><span class="footer-label">Correo</span>contacto@damfit.com</div>
+        </div>
+      </footer>
     </main>
   </div>
 
-  <!-- Solo ia.js -->
-  <script src="js/ia.js"></script>
+  <script src="js/ia.js?v=4"></script>
 </body>
 </html>
